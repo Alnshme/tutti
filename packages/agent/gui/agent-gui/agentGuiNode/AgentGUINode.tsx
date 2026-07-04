@@ -1224,6 +1224,20 @@ export const AgentGUINode = memo(function AgentGUINode({
       openConversationWindow: t("agentHost.agentGui.openConversationWindow"),
       showMoreConversations: t("agentHost.agentGui.showMoreConversations"),
       showLessConversations: t("agentHost.agentGui.showLessConversations"),
+      renameSession: t("agentHost.agentGui.renameSession"),
+      renameSessionTitle: t("agentHost.agentGui.renameSessionTitle"),
+      renameSessionDescription: t(
+        "agentHost.agentGui.renameSessionDescription"
+      ),
+      renameSessionInputLabel: t("agentHost.agentGui.renameSessionInputLabel"),
+      renameSessionTitleRequired: t(
+        "agentHost.agentGui.renameSessionTitleRequired"
+      ),
+      renameSessionTitleTooLong: (maxLength: number) =>
+        t("agentHost.agentGui.renameSessionTitleTooLong", { maxLength }),
+      renameSessionSave: t("agentHost.agentGui.renameSessionSave"),
+      renameSessionSaving: t("agentHost.agentGui.renameSessionSaving"),
+      renameSessionFailed: t("agentHost.agentGui.renameSessionFailed"),
       deleteSession: t("agentHost.agentGui.deleteSession"),
       pinSession: t("agentHost.agentGui.pinSession"),
       unpinSession: t("agentHost.agentGui.unpinSession"),
