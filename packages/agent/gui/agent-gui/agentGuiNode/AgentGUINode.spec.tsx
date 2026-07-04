@@ -6928,6 +6928,12 @@ function createNoopAgentActivityRuntime(): AgentActivityRuntime {
     async setSessionPinned(input) {
       return createSession(input.workspaceId, input.agentSessionId);
     },
+    async updateSessionTitle(input) {
+      return {
+        ...createSession(input.workspaceId, input.agentSessionId),
+        title: input.title
+      };
+    },
     async trackSettingsProjectChange() {},
     async trackDraftComposerSettingsChange() {},
     reportDiagnostic() {},

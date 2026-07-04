@@ -230,6 +230,14 @@ controller action
   -> projection rebuild
 ```
 
+Session title rename follows this command path. AgentGUI may expose UI entry
+points such as rail double-click/context menu or the detail-header overflow
+menu, but the durable mutation must go through `AgentActivityRuntime` and the
+desktop `WorkspaceAgentActivityService` to `tuttid`. Manual titles are
+authoritative user state: once a persisted session has a user title, later
+runtime state reports must not overwrite it with provider-derived automatic
+titles.
+
 Local overlays are allowed only to bridge UI latency:
 
 - pending create/submit/delete state in `agentGuiConversationListStore`
