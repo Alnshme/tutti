@@ -396,6 +396,7 @@ const (
 	AgentTargetProviderClaudeCode AgentTargetProvider = "claude-code"
 	AgentTargetProviderCodex      AgentTargetProvider = "codex"
 	AgentTargetProviderCursor     AgentTargetProvider = "cursor"
+	AgentTargetProviderTuttiAgent AgentTargetProvider = "tutti-agent"
 )
 
 // Valid indicates whether the value is a known member of the AgentTargetProvider enum.
@@ -406,6 +407,8 @@ func (e AgentTargetProvider) Valid() bool {
 	case AgentTargetProviderCodex:
 		return true
 	case AgentTargetProviderCursor:
+		return true
+	case AgentTargetProviderTuttiAgent:
 		return true
 	default:
 		return false
@@ -664,6 +667,24 @@ func (e DesktopBrowserUseConnectionMode) Valid() bool {
 	case AutoConnect:
 		return true
 	case Isolated:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DesktopDefaultAgentProvider.
+const (
+	DesktopDefaultAgentProviderClaudeCode DesktopDefaultAgentProvider = "claude-code"
+	DesktopDefaultAgentProviderCodex      DesktopDefaultAgentProvider = "codex"
+)
+
+// Valid indicates whether the value is a known member of the DesktopDefaultAgentProvider enum.
+func (e DesktopDefaultAgentProvider) Valid() bool {
+	switch e {
+	case DesktopDefaultAgentProviderClaudeCode:
+		return true
+	case DesktopDefaultAgentProviderCodex:
 		return true
 	default:
 		return false
@@ -1083,31 +1104,34 @@ func (e WorkbenchSnapshotNodeDisplayMode) Valid() bool {
 
 // Defines values for WorkspaceAgentProvider.
 const (
-	WorkspaceAgentProviderClaudeCode WorkspaceAgentProvider = "claude-code"
-	WorkspaceAgentProviderCodex      WorkspaceAgentProvider = "codex"
-	WorkspaceAgentProviderCursor     WorkspaceAgentProvider = "cursor"
-	WorkspaceAgentProviderGemini     WorkspaceAgentProvider = "gemini"
-	WorkspaceAgentProviderHermes     WorkspaceAgentProvider = "hermes"
-	WorkspaceAgentProviderNexight    WorkspaceAgentProvider = "nexight"
-	WorkspaceAgentProviderOpenclaw   WorkspaceAgentProvider = "openclaw"
+	ClaudeCode WorkspaceAgentProvider = "claude-code"
+	Codex      WorkspaceAgentProvider = "codex"
+	Cursor     WorkspaceAgentProvider = "cursor"
+	Gemini     WorkspaceAgentProvider = "gemini"
+	Hermes     WorkspaceAgentProvider = "hermes"
+	Nexight    WorkspaceAgentProvider = "nexight"
+	Openclaw   WorkspaceAgentProvider = "openclaw"
+	TuttiAgent WorkspaceAgentProvider = "tutti-agent"
 )
 
 // Valid indicates whether the value is a known member of the WorkspaceAgentProvider enum.
 func (e WorkspaceAgentProvider) Valid() bool {
 	switch e {
-	case WorkspaceAgentProviderClaudeCode:
+	case ClaudeCode:
 		return true
-	case WorkspaceAgentProviderCodex:
+	case Codex:
 		return true
-	case WorkspaceAgentProviderCursor:
+	case Cursor:
 		return true
-	case WorkspaceAgentProviderGemini:
+	case Gemini:
 		return true
-	case WorkspaceAgentProviderHermes:
+	case Hermes:
 		return true
-	case WorkspaceAgentProviderNexight:
+	case Nexight:
 		return true
-	case WorkspaceAgentProviderOpenclaw:
+	case Openclaw:
+		return true
+	case TuttiAgent:
 		return true
 	default:
 		return false
@@ -2548,6 +2572,7 @@ type DesktopAgentComposerDefaultsByProvider struct {
 	Hermes     *DesktopAgentComposerDefaults `json:"hermes,omitempty"`
 	Nexight    *DesktopAgentComposerDefaults `json:"nexight,omitempty"`
 	Openclaw   *DesktopAgentComposerDefaults `json:"openclaw,omitempty"`
+	TuttiAgent *DesktopAgentComposerDefaults `json:"tutti-agent,omitempty"`
 }
 
 // DesktopAgentConversationDetailMode defines model for DesktopAgentConversationDetailMode.
@@ -2565,6 +2590,7 @@ type DesktopAgentGuiConversationRailCollapsedByProvider struct {
 	Hermes     *bool `json:"hermes,omitempty"`
 	Nexight    *bool `json:"nexight,omitempty"`
 	Openclaw   *bool `json:"openclaw,omitempty"`
+	TuttiAgent *bool `json:"tutti-agent,omitempty"`
 }
 
 // DesktopAppCatalogChannel defines model for DesktopAppCatalogChannel.
@@ -2572,6 +2598,9 @@ type DesktopAppCatalogChannel string
 
 // DesktopBrowserUseConnectionMode defines model for DesktopBrowserUseConnectionMode.
 type DesktopBrowserUseConnectionMode string
+
+// DesktopDefaultAgentProvider defines model for DesktopDefaultAgentProvider.
+type DesktopDefaultAgentProvider string
 
 // DesktopDockIconStyle defines model for DesktopDockIconStyle.
 type DesktopDockIconStyle string
@@ -2600,7 +2629,7 @@ type DesktopPreferences struct {
 	AgentGuiConversationRailCollapsedByProvider DesktopAgentGuiConversationRailCollapsedByProvider `json:"agentGuiConversationRailCollapsedByProvider"`
 	AppCatalogChannel                           DesktopAppCatalogChannel                           `json:"appCatalogChannel"`
 	BrowserUseConnectionMode                    *DesktopBrowserUseConnectionMode                   `json:"browserUseConnectionMode,omitempty"`
-	DefaultAgentProvider                        WorkspaceAgentProvider                             `json:"defaultAgentProvider"`
+	DefaultAgentProvider                        DesktopDefaultAgentProvider                        `json:"defaultAgentProvider"`
 	DockIconStyle                               DesktopDockIconStyle                               `json:"dockIconStyle"`
 	DockPlacement                               DesktopDockPlacement                               `json:"dockPlacement"`
 	EnableCursorAgent                           bool                                               `json:"enableCursorAgent"`

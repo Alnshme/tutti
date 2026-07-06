@@ -100,6 +100,13 @@ test("agent gui rail external action opens an internal agent session window", ()
   );
 });
 
+test("agent gui dock visibility ignores disabled Tutti Agent targets", () => {
+  assert.match(
+    agentGuiContributionSource,
+    /target\.provider === provider && target\.disabled !== true/
+  );
+});
+
 test("WorkspaceLaunchpad renders one generic Agent entry", () => {
   assert.doesNotMatch(source, /agentDockLayout=\{runtime\.agentDockLayout\}/);
   assert.match(
@@ -112,11 +119,19 @@ test("WorkspaceLaunchpad renders one generic Agent entry", () => {
   );
 });
 
+test("launchpad excludes settings-disabled Tutti Agent from unified provider resolution", () => {
+  assert.match(
+    launchpadOverlaySource,
+    /workspaceSettingsState\.tuttiAgentSwitchEnabled !== true[\s\S]*hidden\.push\("tutti-agent"\)/
+  );
+  assert.doesNotMatch(launchpadOverlaySource, /disabledBySettings/);
+});
+
 test("workspace shell loads AgentGUI provider targets while preserving static catalog for empty loads", () => {
   assert.match(shellRuntimeSource, /loadAgentGuiProviderTargets/);
   assert.match(
     shellRuntimeSource,
-    /agentGuiProviderTargets && agentGuiProviderTargets\.length > 0\s*\?\s*agentGuiProviderTargets\s*:\s*undefined/s
+    /const targets =[\s\S]*agentGuiProviderTargets && agentGuiProviderTargets\.length > 0[\s\S]*\? agentGuiProviderTargets[\s\S]*: undefined/s
   );
   assert.doesNotMatch(
     shellRuntimeSource,

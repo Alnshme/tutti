@@ -562,7 +562,7 @@ describe("AgentTranscriptItemView render stability", () => {
       /\.agent-gui-conversation__interactive-option-description\s*{[^}]*font-size:\s*11px/s
     );
     expect(css).toMatch(
-      /\.agent-gui-conversation__interactive-prompt-actions button\s*{[^}]*font-size:\s*11px/s
+      /\.agent-gui-conversation__interactive-prompt-actions\s+button:not\(\[data-slot="button"\]\)\s*{[^}]*font-size:\s*11px/s
     );
     expect(css).toMatch(
       /\.tsh-agent-object-token__kind\s*{[^}]*font-size:\s*11px/s

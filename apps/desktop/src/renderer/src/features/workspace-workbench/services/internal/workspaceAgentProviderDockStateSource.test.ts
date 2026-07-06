@@ -422,7 +422,7 @@ test("agent provider dock state source puts OpenClaw last when setup is required
   );
 
   assert.equal(claudeState?.order, 100);
-  assert.equal(openClawState?.order, 206);
+  assert.equal(openClawState?.order, 207);
   assert.equal(openClawState?.visibility, "never");
   assert.ok((openClawState?.order ?? 0) > (claudeState?.order ?? 0));
 });
@@ -446,7 +446,7 @@ test("agent provider dock state source keeps ready OpenClaw with installed provi
     workspaceAgentGuiDockEntryId("openclaw")
   );
 
-  assert.equal(openClawState?.order, 6);
+  assert.equal(openClawState?.order, 7);
   assert.equal(openClawState?.visibility, "always");
 });
 
@@ -479,6 +479,75 @@ test("agent provider dock state source hides Hermes and Gemini from dock", () =>
 
   assert.equal(hermesState?.visibility, "never");
   assert.equal(geminiState?.visibility, "never");
+});
+
+test("agent provider dock state source hides Tutti Agent disabled targets", () => {
+  const service = createAgentProviderStatusService({
+    statuses: [
+      createStatus({
+        actions: [],
+        availability: "ready",
+        provider: "tutti-agent"
+      })
+    ]
+  });
+  const source = createWorkspaceAgentProviderDockStateSource({
+    agentProviderStatusService: service,
+    i18n: createI18n(),
+    providerTargets: [
+      {
+        agentTargetId: "local:tutti-agent",
+        disabled: true,
+        label: "Tutti Agent",
+        provider: "tutti-agent",
+        ref: {
+          kind: "local",
+          provider: "tutti-agent"
+        },
+        targetId: "local:tutti-agent"
+      }
+    ]
+  });
+
+  assert.equal(
+    source.getEntryState(workspaceAgentGuiDockEntryId("tutti-agent"))
+      ?.visibility,
+    "never"
+  );
+});
+
+test("agent provider dock state source keeps Tutti Agent enabled targets", () => {
+  const service = createAgentProviderStatusService({
+    statuses: [
+      createStatus({
+        actions: [],
+        availability: "ready",
+        provider: "tutti-agent"
+      })
+    ]
+  });
+  const source = createWorkspaceAgentProviderDockStateSource({
+    agentProviderStatusService: service,
+    i18n: createI18n(),
+    providerTargets: [
+      {
+        agentTargetId: "local:tutti-agent",
+        label: "Tutti Agent",
+        provider: "tutti-agent",
+        ref: {
+          kind: "local",
+          provider: "tutti-agent"
+        },
+        targetId: "local:tutti-agent"
+      }
+    ]
+  });
+
+  assert.equal(
+    source.getEntryState(workspaceAgentGuiDockEntryId("tutti-agent"))
+      ?.visibility,
+    "always"
+  );
 });
 
 test("agent provider dock state source hides non-default providers until ready", () => {
@@ -515,7 +584,7 @@ test("agent provider dock state source hides non-default providers until ready",
   );
 });
 
-test("agent provider dock state source hides Nexight until ready", () => {
+test("agent provider dock state source exposes Nexight only when ready", () => {
   const service = createAgentProviderStatusService({
     statuses: [
       createStatus({

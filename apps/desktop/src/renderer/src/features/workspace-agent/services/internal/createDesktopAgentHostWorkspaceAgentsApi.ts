@@ -22,6 +22,7 @@ interface CreateDesktopAgentHostWorkspaceAgentsApiInput {
 const desktopAgentGUIPresenceProviders = [
   "claude-code",
   "codex",
+  "tutti-agent",
   "cursor",
   "nexight",
   "gemini",

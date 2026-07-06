@@ -62,9 +62,14 @@ const providerLabelKeys = {
   cursor: "workspace.workbenchDesktop.agentProviders.manageProviderCursor",
   gemini: "workspace.workbenchDesktop.agentProviders.manageProviderGemini",
   hermes: "workspace.workbenchDesktop.agentProviders.manageProviderHermes",
-  nexight: "workspace.workbenchDesktop.agentProviders.manageProviderTutti",
-  openclaw: "workspace.workbenchDesktop.agentProviders.manageProviderOpenClaw"
-} as const satisfies Record<WorkspaceAgentProvider, DesktopI18nKey>;
+  nexight: "workspace.workbenchDesktop.agentProviders.manageProviderNexight",
+  openclaw: "workspace.workbenchDesktop.agentProviders.manageProviderOpenClaw",
+  "tutti-agent":
+    "workspace.workbenchDesktop.agentProviders.manageProviderTuttiAgent"
+} as const satisfies Record<
+  (typeof desktopAgentProviderManageDialogProviders)[number],
+  DesktopI18nKey
+>;
 
 const statusLabelKeys = {
   auth_required:

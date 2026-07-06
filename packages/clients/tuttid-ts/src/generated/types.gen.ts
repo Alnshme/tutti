@@ -278,7 +278,7 @@ export type DesktopPreferences = {
   agentDockLayout: DesktopAgentDockLayout;
   appCatalogChannel: DesktopAppCatalogChannel;
   browserUseConnectionMode?: DesktopBrowserUseConnectionMode;
-  defaultAgentProvider: WorkspaceAgentProvider;
+  defaultAgentProvider: DesktopDefaultAgentProvider;
   dockIconStyle: DesktopDockIconStyle;
   dockPlacement: DesktopDockPlacement;
   enableCursorAgent: boolean;
@@ -311,11 +311,14 @@ export type DesktopAgentComposerDefaults = {
 
 export type DesktopAgentConversationDetailMode = "coding" | "general";
 
+export type DesktopDefaultAgentProvider = "claude-code" | "codex";
+
 export type DesktopAgentDockLayout = "legacySplit" | "unified";
 
 export type DesktopAgentComposerDefaultsByProvider = {
   "claude-code"?: DesktopAgentComposerDefaults;
   codex?: DesktopAgentComposerDefaults;
+  "tutti-agent"?: DesktopAgentComposerDefaults;
   cursor?: DesktopAgentComposerDefaults;
   nexight?: DesktopAgentComposerDefaults;
   gemini?: DesktopAgentComposerDefaults;
@@ -330,6 +333,7 @@ export type DesktopAgentComposerDefaultsByAgentTarget = {
 export type DesktopAgentGuiConversationRailCollapsedByProvider = {
   "claude-code"?: boolean;
   codex?: boolean;
+  "tutti-agent"?: boolean;
   cursor?: boolean;
   nexight?: boolean;
   gemini?: boolean;
@@ -358,7 +362,11 @@ export type PutDesktopPreferencesRequest = {
   preferences: DesktopPreferences;
 };
 
-export type AgentTargetProvider = "codex" | "claude-code" | "cursor";
+export type AgentTargetProvider =
+  | "codex"
+  | "claude-code"
+  | "tutti-agent"
+  | "cursor";
 
 export type AgentTargetSource = "system" | "user";
 
@@ -856,6 +864,7 @@ export type WorkspaceTerminalCloseGuardResponse = {
 export type WorkspaceAgentProvider =
   | "claude-code"
   | "codex"
+  | "tutti-agent"
   | "cursor"
   | "nexight"
   | "gemini"
